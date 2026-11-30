@@ -298,6 +298,11 @@ def search_fares(route, api_key, now, departure_date, return_date):
     return sorted(results, key=lambda item: item["price"])
 
 
+def route_is_active(route):
+    """Treat legacy routes as active unless explicitly placed on standby."""
+    return str(route.get("monitoring_status", "active")).lower() == "active"
+
+
 def main():
     api_key = os.getenv("SERPAPI_API_KEY")
     if not api_key:
@@ -329,7 +334,7 @@ def main():
         str(route.get("destination", "")).upper()
         for route in CONFIG.get("routes", [])
         if route.get("destination")
-        and str(route.get("monitoring_status", "active")).lower() == "active"
+        and route_is_active(route)
     }
     standby_destinations = all_destinations - active_destinations
     successful_pairs = set()
