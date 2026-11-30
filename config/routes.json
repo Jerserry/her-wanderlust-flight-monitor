@@ -9,222 +9,266 @@
     {
       "destination": "NRT",
       "budget_myr": 1200,
-      "baggage_rule": "may_exclude_checked_baggage_disclose"
+      "baggage_rule": "may_exclude_checked_baggage_disclose",
+      "monitoring_status": "active"
     },
     {
       "destination": "KIX",
       "budget_myr": 1100,
-      "baggage_rule": "may_exclude_checked_baggage_disclose"
+      "baggage_rule": "may_exclude_checked_baggage_disclose",
+      "monitoring_status": "active"
     },
     {
       "destination": "ICN",
       "budget_myr": 800,
-      "baggage_rule": "may_exclude_checked_baggage_disclose"
+      "baggage_rule": "may_exclude_checked_baggage_disclose",
+      "monitoring_status": "active"
     },
     {
       "destination": "HKG",
       "budget_myr": 600,
-      "baggage_rule": "may_exclude_checked_baggage_disclose"
+      "baggage_rule": "may_exclude_checked_baggage_disclose",
+      "monitoring_status": "active"
     },
     {
       "destination": "TPE",
       "budget_myr": 600,
-      "baggage_rule": "may_exclude_checked_baggage_disclose"
+      "baggage_rule": "may_exclude_checked_baggage_disclose",
+      "monitoring_status": "active"
     },
     {
       "destination": "PVG",
       "budget_myr": 600,
-      "baggage_rule": "may_exclude_checked_baggage_disclose"
+      "baggage_rule": "may_exclude_checked_baggage_disclose",
+      "monitoring_status": "standby"
     },
     {
       "destination": "CAN",
       "budget_myr": 600,
-      "baggage_rule": "may_exclude_checked_baggage_disclose"
+      "baggage_rule": "may_exclude_checked_baggage_disclose",
+      "monitoring_status": "standby"
     },
     {
       "destination": "LHR",
       "budget_myr": 2000,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "active"
     },
     {
       "destination": "CDG",
       "budget_myr": 1800,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "active"
     },
     {
       "destination": "AMS",
       "budget_myr": 2000,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "active"
     },
     {
       "destination": "JFK",
       "budget_myr": 3000,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "active"
     },
     {
       "destination": "LAX",
       "budget_myr": 2300,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "active"
     },
     {
       "destination": "YYZ",
       "budget_myr": 2800,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "active"
     },
     {
       "destination": "YVR",
       "budget_myr": 3000,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "standby"
     },
     {
       "destination": "YUL",
       "budget_myr": 3000,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "standby"
     },
     {
       "destination": "AKL",
       "budget_myr": 3200,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "active"
     },
     {
       "destination": "CHC",
       "budget_myr": 3500,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "standby"
     },
     {
       "destination": "ZQN",
       "budget_myr": 3000,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "standby"
     },
     {
       "destination": "SYD",
       "budget_myr": 1800,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "active"
     },
     {
       "destination": "MEL",
       "budget_myr": 2000,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "standby"
     },
     {
       "destination": "BNE",
       "budget_myr": 2300,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "standby"
     },
     {
       "destination": "PER",
       "budget_myr": 800,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "standby"
     },
     {
       "destination": "CPT",
       "budget_myr": 2000,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "standby"
     },
     {
       "destination": "JNB",
       "budget_myr": 1600,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "active"
     },
     {
       "destination": "NBO",
       "budget_myr": 1900,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "standby"
     },
     {
       "destination": "CAI",
       "budget_myr": 1700,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "active"
     },
     {
       "destination": "MEX",
       "budget_myr": 4000,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "active"
     },
     {
       "destination": "CUN",
       "budget_myr": 4000,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "standby"
     },
     {
       "destination": "WAW",
       "budget_myr": 1800,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "standby"
     },
     {
       "destination": "MAD",
       "budget_myr": 1800,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "active"
     },
     {
       "destination": "BCN",
       "budget_myr": 2000,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "standby"
     },
     {
       "destination": "MXP",
       "budget_myr": 1500,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "active"
     },
     {
       "destination": "ZRH",
       "budget_myr": 1800,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "active"
     },
     {
       "destination": "GVA",
       "budget_myr": 1600,
-      "baggage_rule": "must_include_checked_baggage"
+      "baggage_rule": "must_include_checked_baggage",
+      "monitoring_status": "standby"
     },
     {
       "destination": "DPS",
       "budget_myr": 600,
-      "baggage_rule": "may_exclude_checked_baggage_disclose"
+      "baggage_rule": "may_exclude_checked_baggage_disclose",
+      "monitoring_status": "active"
     },
     {
       "destination": "CGK",
       "budget_myr": 500,
-      "baggage_rule": "may_exclude_checked_baggage_disclose"
+      "baggage_rule": "may_exclude_checked_baggage_disclose",
+      "monitoring_status": "active"
     },
     {
       "destination": "SUB",
       "budget_myr": 600,
-      "baggage_rule": "may_exclude_checked_baggage_disclose"
+      "baggage_rule": "may_exclude_checked_baggage_disclose",
+      "monitoring_status": "standby"
     },
     {
       "destination": "BKK",
       "budget_myr": 500,
-      "baggage_rule": "may_exclude_checked_baggage_disclose"
+      "baggage_rule": "may_exclude_checked_baggage_disclose",
+      "monitoring_status": "active"
     },
     {
       "destination": "HKT",
       "budget_myr": 600,
-      "baggage_rule": "may_exclude_checked_baggage_disclose"
+      "baggage_rule": "may_exclude_checked_baggage_disclose",
+      "monitoring_status": "standby"
     },
     {
       "destination": "CNX",
       "budget_myr": 700,
-      "baggage_rule": "may_exclude_checked_baggage_disclose"
+      "baggage_rule": "may_exclude_checked_baggage_disclose",
+      "monitoring_status": "standby"
     },
     {
       "destination": "MNL",
       "budget_myr": 700,
-      "baggage_rule": "may_exclude_checked_baggage_disclose"
+      "baggage_rule": "may_exclude_checked_baggage_disclose",
+      "monitoring_status": "standby"
     },
     {
       "destination": "HAN",
       "budget_myr": 600,
-      "baggage_rule": "may_exclude_checked_baggage_disclose"
+      "baggage_rule": "may_exclude_checked_baggage_disclose",
+      "monitoring_status": "standby"
     },
     {
       "destination": "SGN",
       "budget_myr": 500,
-      "baggage_rule": "may_exclude_checked_baggage_disclose"
+      "baggage_rule": "may_exclude_checked_baggage_disclose",
+      "monitoring_status": "standby"
     },
     {
       "destination": "DAD",
       "budget_myr": 600,
-      "baggage_rule": "may_exclude_checked_baggage_disclose"
+      "baggage_rule": "may_exclude_checked_baggage_disclose",
+      "monitoring_status": "standby"
     }
   ],
   "budget_specification": {

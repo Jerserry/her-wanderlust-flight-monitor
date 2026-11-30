@@ -365,3 +365,13 @@ body{background:var(--bg);color:var(--ink)}
 .monitor-error-details summary{cursor:pointer;font-weight:700;color:#a96383;list-style-position:inside}
 .monitor-error-details ul{margin:8px 0 0;padding-left:20px;max-height:180px;overflow:auto}
 .monitor-error-details li{margin:4px 0;overflow-wrap:anywhere;line-height:1.5}
+
+/* Active and standby route pool labels */
+.monitoring-pool-section{margin:16px 0;padding:16px;background:rgba(255,255,255,.58);border:1px solid var(--line);border-radius:16px}
+.monitoring-pool-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.monitoring-pool-title h3{margin:0;font-size:15px;color:#72596a}
+.monitoring-pool-title span{font-size:11px;color:#ad95a3}
+.route-monitoring-status{font-size:9px;font-weight:700;padding:4px 7px;border-radius:999px;white-space:nowrap}
+.route-monitoring-status.active{background:#e8f6ed;color:#38845a;border:1px solid #ccebd7}
+.route-monitoring-status.standby{background:#f7edf5;color:#9b7793;border:1px solid #ecd9e9}
+@media(max-width:700px){.monitoring-pool-title{align-items:flex-start;flex-direction:column}.monitoring-pool-section .destination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

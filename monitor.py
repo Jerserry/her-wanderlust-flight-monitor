@@ -298,6 +298,11 @@ def search_fares(route, api_key, now, departure_date, return_date):
     return sorted(results, key=lambda item: item["price"])
 
 
+def route_is_active(route):
+    """Treat legacy routes as active unless explicitly placed on standby."""
+    return str(route.get("monitoring_status", "active")).lower() == "active"
+
+
 def main():
     api_key = os.getenv("SERPAPI_API_KEY")
     if not api_key:
@@ -320,11 +325,18 @@ def main():
     today = now_dt.date()
     candidates = flexible_candidates(today)
     results, errors = [], []
-    active_destinations = {
+    all_destinations = {
         str(route.get("destination", "")).upper()
         for route in CONFIG.get("routes", [])
         if route.get("destination")
     }
+    active_destinations = {
+        str(route.get("destination", "")).upper()
+        for route in CONFIG.get("routes", [])
+        if route.get("destination")
+        and route_is_active(route)
+    }
+    standby_destinations = all_destinations - active_destinations
     successful_pairs = set()
     attempted_pairs = set()
     rate_limited = False
@@ -332,6 +344,9 @@ def main():
     for route in CONFIG.get("routes", []):
         destination = str(route.get("destination", "")).upper()
         if not destination:
+            continue
+        if destination not in active_destinations:
+            print(f"{destination}: standby; skipping SerpApi search.")
             continue
         selected, starting_cursor = choose_candidates(route, candidates, cursors)
         print(f"{destination}: checking {len(selected)} date pairs from candidate #{starting_cursor + 1}.")
@@ -460,16 +475,24 @@ def main():
         )
         should_preserve = (
             key not in fresh_pair_keys
-            and (key in attempted_pairs or rate_limited)
-            and old.get("destination") in active_destinations
+            and old.get("destination") in all_destinations
+            and (
+                old.get("destination") in standby_destinations
+                or key in attempted_pairs
+                or rate_limited
+            )
         )
         if should_preserve:
             stale = dict(old)
             stale["is_stale"] = True
             stale["stale_reason"] = (
-                "本轮因 SerpApi 限流停止，保留上次成功报价"
-                if rate_limited and key not in attempted_pairs
-                else "本次该日期组合搜索失败，以下为上次成功结果"
+                "已移入候补航线，暂停监控；保留历史报价"
+                if old.get("destination") in standby_destinations
+                else (
+                    "本轮因 SerpApi 限流停止，保留上次成功报价"
+                    if rate_limited and key not in attempted_pairs
+                    else "本次该日期组合搜索失败，以下为上次成功结果"
+                )
             )
             results.append(stale)
 
