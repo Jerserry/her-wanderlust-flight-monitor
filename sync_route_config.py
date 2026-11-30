@@ -33,6 +33,9 @@ def main():
         item = dict(route)
         item["destination"] = destination
         item["budget_myr"] = budget
+        item["monitoring_status"] = str(route.get("monitoring_status", "active")).lower()
+        if item["monitoring_status"] not in {"active", "standby"}:
+            raise ValueError("Invalid monitoring_status for " + destination)
         normalized_routes.append(item)
         budgets[destination] = budget
 
@@ -46,6 +49,8 @@ def main():
         "trip_type": specification.get("trip_type", "round_trip"),
         "budget_specification": specification,
         "routes": normalized_routes,
+        "active_routes_count": sum(1 for item in normalized_routes if item["monitoring_status"] == "active"),
+        "standby_routes_count": sum(1 for item in normalized_routes if item["monitoring_status"] == "standby"),
         "budgets_by_destination": budgets,
     }
 
