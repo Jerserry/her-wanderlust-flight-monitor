@@ -1,9 +1,9 @@
 name: SerpApi Automatic Flight Monitor
 on:
   schedule:
-    # Malaysia time (UTC+8): Tuesday, Wednesday, Friday and Saturday at 18:00.
+    # Malaysia time (UTC+8): Tuesday and Friday at 18:00.
     # GitHub Actions scheduled workflows use UTC.
-    - cron: "0 10 * * 2,3,5,6"
+    - cron: "0 10 * * 2,5"
 permissions:
   contents: write
 concurrency:
