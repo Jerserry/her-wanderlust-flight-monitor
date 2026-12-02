@@ -278,6 +278,8 @@
       "monitoring_status": "standby"
     }
   ],
+  "active_routes_count": 22,
+  "standby_routes_count": 22,
   "budgets_by_destination": {
     "NRT": 1200,
     "KIX": 1100,
@@ -323,7 +325,5 @@
     "HAN": 600,
     "SGN": 500,
     "DAD": 600
-  },
-  "active_routes_count": 22,
-  "standby_routes_count": 22
+  }
 }

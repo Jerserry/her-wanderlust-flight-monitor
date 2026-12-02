@@ -723,7 +723,7 @@
       "price_change_pct": null,
       "historical_low": 1239.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -771,7 +771,7 @@
       "price_change_pct": null,
       "historical_low": 1437.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -819,7 +819,7 @@
       "price_change_pct": null,
       "historical_low": 1668.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -866,7 +866,7 @@
       "price_change_pct": null,
       "historical_low": 1870.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -913,7 +913,7 @@
       "price_change_pct": null,
       "historical_low": 2064.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -1299,7 +1299,7 @@
       "price_change_pct": null,
       "historical_low": 6748.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -1348,7 +1348,7 @@
       "price_change_pct": null,
       "historical_low": 8135.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -1397,7 +1397,7 @@
       "price_change_pct": null,
       "historical_low": 8678.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -1445,7 +1445,7 @@
       "price_change_pct": null,
       "historical_low": 8866.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -1493,7 +1493,7 @@
       "price_change_pct": null,
       "historical_low": 9110.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -1541,7 +1541,7 @@
       "price_change_pct": null,
       "historical_low": 11808.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -4222,7 +4222,7 @@
       "price_change_pct": null,
       "historical_low": 1190.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -4269,7 +4269,7 @@
       "price_change_pct": null,
       "historical_low": 1491.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -4317,7 +4317,7 @@
       "price_change_pct": null,
       "historical_low": 1509.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -4364,7 +4364,7 @@
       "price_change_pct": null,
       "historical_low": 1850.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -4412,7 +4412,7 @@
       "price_change_pct": null,
       "historical_low": 2204.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -4460,7 +4460,7 @@
       "price_change_pct": null,
       "historical_low": 2456.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -4838,7 +4838,7 @@
       "price_change_pct": null,
       "historical_low": 5662.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -4887,7 +4887,7 @@
       "price_change_pct": null,
       "historical_low": 5662.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -4935,7 +4935,7 @@
       "price_change_pct": null,
       "historical_low": 5876.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -4986,7 +4986,7 @@
       "price_change_pct": null,
       "historical_low": 6506.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -5035,7 +5035,7 @@
       "price_change_pct": null,
       "historical_low": 6683.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -5083,7 +5083,7 @@
       "price_change_pct": null,
       "historical_low": 4569.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -5132,7 +5132,7 @@
       "price_change_pct": null,
       "historical_low": 4825.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -5180,7 +5180,7 @@
       "price_change_pct": null,
       "historical_low": 5024.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -5229,7 +5229,7 @@
       "price_change_pct": null,
       "historical_low": 5639.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -5277,7 +5277,7 @@
       "price_change_pct": null,
       "historical_low": 5821.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -5326,7 +5326,7 @@
       "price_change_pct": null,
       "historical_low": 5906.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -5374,7 +5374,7 @@
       "price_change_pct": null,
       "historical_low": 5928.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -5423,7 +5423,7 @@
       "price_change_pct": null,
       "historical_low": 7856.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -5472,7 +5472,7 @@
       "price_change_pct": null,
       "historical_low": 10817.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -6008,7 +6008,7 @@
       "price_change_pct": null,
       "historical_low": 8995.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -6058,7 +6058,7 @@
       "price_change_pct": null,
       "historical_low": 9272.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     },
     {
       "origin": "KUL",
@@ -6108,17 +6108,17 @@
       "price_change_pct": null,
       "historical_low": 10736.0,
       "is_new_historical_low": true,
-      "stale_reason": "本轮因 SerpApi 限流停止，保留上次成功报价"
+      "stale_reason": "已移入候补航线，暂停监控；保留历史报价"
     }
   ],
   "origin": "KUL",
   "departure_date": null,
   "return_date": null,
   "errors": [
-    "NRT 2026-12-14–2026-12-21: SerpApi 限流（HTTP 429）；本轮已停止后续请求，建议等待 60 秒后再检查。"
+    "NRT 2026-12-17–2026-12-24: SerpApi 限流（HTTP 429）；本轮已停止后续请求，建议等待 60 秒后再检查。"
   ],
   "monitor_status": "error",
-  "searches_per_day": 25.14,
+  "searches_per_day": 12.57,
   "price_drop_alert_percent": 5.0,
   "date_mode": "flexible",
   "flexible_settings": {
@@ -60275,10 +60275,10 @@
     "cron_utc": "0 10 * * 2,3,5,6"
   },
   "runs_per_week": 4,
-  "searches_per_run": 44,
-  "searches_per_week": 176,
-  "searches_per_month_estimate": 765,
-  "last_attempted_at": "2026-11-29T01:50:56.762884+08:00",
+  "searches_per_run": 22,
+  "searches_per_week": 88,
+  "searches_per_month_estimate": 383,
+  "last_attempted_at": "2026-12-02T15:20:23.350356+08:00",
   "last_successful_at": "2026-11-18T02:50:00.818692+08:00",
   "rate_limited": true,
   "failed_route_count": 1
