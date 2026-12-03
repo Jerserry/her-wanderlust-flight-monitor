@@ -86,6 +86,9 @@ def evaluate_runs(
         raise GuardError("Manual recovery cannot override an incomplete previous run; blocking monitor.")
 
     previous_conclusion = latest_previous["conclusion"]
+    if not previous_conclusion:
+        raise GuardError("Manual recovery cannot override an incomplete previous run; blocking monitor.")
+
     if previous_conclusion == "success":
         return True
 

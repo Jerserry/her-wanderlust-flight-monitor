@@ -17,7 +17,7 @@ VALID_STATE = {
         "quota_period": "unknown",
         "reported_limit": None,
         "reported_usage": None,
-        "recovery_requires_manual_confirmation": True,
+        "recovery_requires_manual_confirmation": False,
     },
     "checkpoint": {
         "cycle_id": "2026-12",
