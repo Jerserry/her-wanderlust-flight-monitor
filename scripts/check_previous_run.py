@@ -17,17 +17,42 @@ class GuardError(RuntimeError):
     """Raised whenever the previous-run safety decision is not trustworthy."""
 
 
+def _positive_int(value, field):
+    """Accept positive integers or decimal environment strings; reject bools/floats."""
+    if isinstance(value, bool):
+        raise GuardError(f"{field} is invalid; blocking monitor.")
+    if isinstance(value, int):
+        parsed = value
+    elif isinstance(value, str) and value.isdecimal():
+        parsed = int(value)
+    else:
+        raise GuardError(f"{field} is invalid; blocking monitor.")
+    if parsed <= 0:
+        raise GuardError(f"{field} is invalid; blocking monitor.")
+    return parsed
+
+
+def _validate_run_item(item):
+    """Reject malformed API records rather than silently skipping ambiguous history."""
+    if not isinstance(item, dict):
+        raise GuardError("GitHub workflow history contains a malformed run; blocking monitor.")
+    _positive_int(item.get("id"), "Workflow run id")
+    _positive_int(item.get("run_number"), "Workflow run number")
+    if not isinstance(item.get("status"), str) or not item["status"]:
+        raise GuardError("GitHub workflow history contains an invalid run status; blocking monitor.")
+    conclusion = item.get("conclusion")
+    if conclusion is not None and not isinstance(conclusion, str):
+        raise GuardError("GitHub workflow history contains an invalid run conclusion; blocking monitor.")
+
+
 def evaluate_runs(
     runs, current_run_id, current_run_number, current_run_attempt,
     event_name="schedule", recovery_approved=False,
 ):
     """Allow only attempt 1 when the immediately preceding run completed successfully."""
-    try:
-        attempt = int(current_run_attempt)
-        current_number = int(current_run_number)
-        current_id = int(current_run_id)
-    except (TypeError, ValueError) as error:
-        raise GuardError("Current GitHub run metadata is invalid; blocking monitor.") from error
+    current_id = _positive_int(current_run_id, "Current GitHub run id")
+    current_number = _positive_int(current_run_number, "Current GitHub run number")
+    attempt = _positive_int(current_run_attempt, "Current GitHub run attempt")
 
     if attempt != 1:
         raise GuardError(
@@ -36,34 +61,33 @@ def evaluate_runs(
 
     if not isinstance(runs, list):
         raise GuardError("GitHub workflow history response is invalid; blocking monitor.")
+    for item in runs:
+        _validate_run_item(item)
 
     current = next(
-        (item for item in runs if str(item.get("id")) == str(current_id)),
+        (item for item in runs if item["id"] == current_id),
         None,
     )
-    if not isinstance(current, dict) or int(current.get("run_number", -1)) != current_number:
+    if current is None or current["run_number"] != current_number:
         raise GuardError("Current run is missing from GitHub workflow history; blocking monitor.")
 
     previous = [
         item for item in runs
-        if isinstance(item, dict)
-        and str(item.get("id")) != str(current_id)
-        and isinstance(item.get("run_number"), int)
-        and item["run_number"] < current_number
+        if item["id"] != current_id and item["run_number"] < current_number
     ]
     if not previous:
         raise GuardError("No previous workflow run is available to verify; blocking monitor.")
 
     latest_previous = max(previous, key=lambda item: item["run_number"])
     if recovery_approved and event_name == "workflow_dispatch":
-        if latest_previous.get("status") != "completed" or not latest_previous.get("conclusion"):
+        if latest_previous["status"] != "completed" or not latest_previous["conclusion"]:
             raise GuardError("Manual recovery cannot override an incomplete previous run; blocking monitor.")
         return True
 
-    if latest_previous.get("status") != "completed" or latest_previous.get("conclusion") != "success":
-        run_number = latest_previous.get("run_number", "unknown")
-        status = latest_previous.get("status", "unknown")
-        conclusion = latest_previous.get("conclusion", "unknown")
+    if latest_previous["status"] != "completed" or latest_previous["conclusion"] != "success":
+        run_number = latest_previous["run_number"]
+        status = latest_previous["status"]
+        conclusion = latest_previous["conclusion"] or "unknown"
         raise GuardError(
             f"Previous workflow run #{run_number} is not a confirmed success "
             f"(status={status}, conclusion={conclusion}); blocking monitor."
@@ -92,7 +116,8 @@ def fetch_workflow_runs(repository, workflow_file, token, opener=urlopen):
     try:
         with opener(request, timeout=15) as response:
             payload = json.loads(response.read().decode("utf-8"))
-    except (HTTPError, URLError, TimeoutError, OSError, UnicodeError, json.JSONDecodeError) as error:
+    except Exception as error:
+        # Network, HTTP, decoding, and unexpected adapter failures all fail closed.
         raise GuardError("Unable to verify previous GitHub workflow run; blocking monitor.") from error
 
     runs = payload.get("workflow_runs") if isinstance(payload, dict) else None

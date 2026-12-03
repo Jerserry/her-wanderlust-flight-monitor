@@ -8,6 +8,9 @@ on:
       - fix/429-stability-and-dashboard
     paths:
       - "monitor.py"
+      - "scripts/check_previous_run.py"
+      - "monitor_state.py"
+      - ".github/workflows/flight-monitor.yml"
       - "config/flexible_dates.json"
       - "config/routes.json"
       - "config/api_limits.json"
@@ -22,6 +25,9 @@ on:
       - main
     paths:
       - "monitor.py"
+      - "scripts/check_previous_run.py"
+      - "monitor_state.py"
+      - ".github/workflows/flight-monitor.yml"
       - "config/**"
       - "tests/**"
       - "docs/index.html"

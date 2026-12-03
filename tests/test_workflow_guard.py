@@ -107,6 +107,59 @@ class PreviousWorkflowGuardTests(unittest.TestCase):
         with self.assertRaisesRegex(GuardError, "unavailable"):
             fetch_workflow_runs("owner/repo", "flight-monitor.yml", "")
 
+    def test_malformed_non_object_run_blocks(self):
+        with self.assertRaisesRegex(GuardError, "malformed run"):
+            evaluate_runs([run(900, 9, "completed", "success"), "not-an-object"], 1000, 10, 1)
+
+    def test_run_with_missing_required_fields_blocks(self):
+        malformed = [{"id": 900, "run_number": 9, "status": "completed"}]
+        with self.assertRaisesRegex(GuardError, "invalid run conclusion"):
+            evaluate_runs(malformed + [run(1000, 10, "in_progress", None)], 1000, 10, 1)
+
+    def test_wrong_run_id_type_blocks(self):
+        malformed = [{"id": True, "run_number": 9, "status": "completed", "conclusion": "success"}]
+        with self.assertRaisesRegex(GuardError, "run id is invalid"):
+            evaluate_runs(malformed + [run(1000, 10, "in_progress", None)], 1000, 10, 1)
+
+    def test_wrong_run_number_type_blocks(self):
+        malformed = [{"id": 900, "run_number": 9.5, "status": "completed", "conclusion": "success"}]
+        with self.assertRaisesRegex(GuardError, "run number is invalid"):
+            evaluate_runs(malformed + [run(1000, 10, "in_progress", None)], 1000, 10, 1)
+
+    def test_invalid_current_run_number_blocks(self):
+        with self.assertRaisesRegex(GuardError, "Current GitHub run number is invalid"):
+            evaluate_runs(self.runs, "1000", "10.5", "1")
+
+    def test_manual_approval_does_not_override_incomplete_with_missing_conclusion(self):
+        malformed = [
+            run(900, 9, "completed", None),
+            run(1000, 10, "in_progress", None),
+        ]
+        with self.assertRaisesRegex(GuardError, "cannot override an incomplete"):
+            evaluate_runs(malformed, 1000, 10, 1, event_name="workflow_dispatch", recovery_approved=True)
+
+    def test_approval_on_non_dispatch_event_does_not_override_failure(self):
+        failed = [
+            run(900, 9, "completed", "failure"),
+            run(1000, 10, "in_progress", None),
+        ]
+        with self.assertRaisesRegex(GuardError, "not a confirmed success"):
+            evaluate_runs(failed, 1000, 10, 1, event_name="schedule", recovery_approved=True)
+
+    def test_api_payload_without_workflow_runs_blocks(self):
+        class Response:
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self): return b'{"unexpected": []}'
+        with self.assertRaisesRegex(GuardError, "payload is invalid"):
+            fetch_workflow_runs("owner/repo", "flight-monitor.yml", "token", opener=lambda *a, **k: Response())
+
+    def test_unexpected_api_adapter_error_blocks(self):
+        def broken_opener(*args, **kwargs):
+            raise RuntimeError("unexpected adapter failure")
+        with self.assertRaisesRegex(GuardError, "Unable to verify"):
+            fetch_workflow_runs("owner/repo", "flight-monitor.yml", "token", opener=broken_opener)
+
 
 if __name__ == "__main__":
     unittest.main()
