@@ -26,7 +26,7 @@ class FlightMonitorWorkflowStaticTests(unittest.TestCase):
         guard_start = self.workflow.index("name: Verify previous workflow run safety")
         guard_end = self.workflow.index("      - uses: actions/setup-python", guard_start)
         guard_step = self.workflow[guard_start:guard_end]
-        self.assertIn("GH_TOKEN: \\u0024{{ github.token }}", guard_step)
+        self.assertIn("GH_TOKEN: " + "$" + "{{ github.token }}", guard_step)
         self.assertIn("run: python scripts/check_previous_run.py", guard_step)
 
     def test_guard_step_does_not_receive_serpapi_secret(self):
@@ -37,7 +37,7 @@ class FlightMonitorWorkflowStaticTests(unittest.TestCase):
     def test_serpapi_secret_is_scoped_to_monitor_step(self):
         monitor_start = self.workflow.index("name: Check flight prices with SerpApi")
         monitor_end = self.workflow.index("      - name: Save price history", monitor_start)
-        self.assertIn("SERPAPI_API_KEY: \\u0024{{ secrets.SERPAPI_API_KEY }}", self.workflow[monitor_start:monitor_end])
+        self.assertIn("SERPAPI_API_KEY: " + "$" + "{{ secrets.SERPAPI_API_KEY }}", self.workflow[monitor_start:monitor_end])
 
     def test_final_state_save_runs_always(self):
         save_start = self.workflow.index("name: Save price history and monitor safety state")
