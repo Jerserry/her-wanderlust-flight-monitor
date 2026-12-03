@@ -7,6 +7,8 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from monitor_state import MonitorStateError, STATE_PATH, load_monitor_state
+
 import requests
 
 ROOT = Path(__file__).parent
@@ -25,6 +27,22 @@ MAX_429_RETRIES = max(0, int(API_LIMITS.get("max_429_retries", 1)))
 FALLBACK_RETRY_AFTER_SECONDS = max(1, int(API_LIMITS.get("fallback_retry_after_seconds", 60)))
 MAX_RETRY_AFTER_SECONDS = max(0, int(API_LIMITS.get("max_retry_after_seconds", 90)))
 LAST_REQUEST_STARTED = None
+
+
+def preflight_serpapi(state_path=None):
+    """Allow SerpApi access only when the persisted state is valid and ACTIVE."""
+    try:
+        state = load_monitor_state(state_path or STATE_PATH)
+    except MonitorStateError as error:
+        raise SystemExit(f"SerpApi preflight blocked: {error}") from error
+
+    status = state["api"]["status"]
+    if status != "ACTIVE":
+        raise SystemExit(
+            f"SerpApi preflight blocked: API status is {status}; "
+            "manual recovery approval is required."
+        )
+    return state
 
 
 class SerpApiRateLimitError(RuntimeError):
@@ -304,6 +322,9 @@ def route_is_active(route):
 
 
 def main():
+    # This must remain the first operation: no credentials or API work before the gate.
+    preflight_serpapi()
+
     api_key = os.getenv("SERPAPI_API_KEY")
     if not api_key:
         raise SystemExit("Missing SERPAPI_API_KEY GitHub Actions secret.")
