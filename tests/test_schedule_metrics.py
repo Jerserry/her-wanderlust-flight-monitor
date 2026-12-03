@@ -54,7 +54,7 @@ class ScheduleSearchMetricsTests(unittest.TestCase):
 
         self.assertEqual(metrics["searches_per_run"], 40)
         self.assertEqual(metrics["searches_per_week"], 80)
-        self.assertEqual(metrics["searches_per_month_estimate"], 417)
+        self.assertEqual(metrics["searches_per_month_estimate"], 348)
         self.assertEqual(metrics["searches_per_day"], 11.43)
 
     def test_workflow_cron_matches_published_schedule_metadata(self):
