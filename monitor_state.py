@@ -169,7 +169,7 @@ def persist_quota_pause(path=STATE_PATH, paused_at=None):
                 delete=False,
             ) as temporary:
                 temporary_path = Path(temporary.name)
-                temporary.write(json.dumps(updated, ensure_ascii=False, indent=2) + "\\n")
+                temporary.write(json.dumps(updated, ensure_ascii=False, indent=2) + "\n")
                 temporary.flush()
                 os.fsync(temporary.fileno())
             os.replace(temporary_path, path)
