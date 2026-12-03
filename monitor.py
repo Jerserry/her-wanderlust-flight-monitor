@@ -26,6 +26,33 @@ FALLBACK_RETRY_AFTER_SECONDS = max(1, int(API_LIMITS.get("fallback_retry_after_s
 MAX_RETRY_AFTER_SECONDS = max(0, int(API_LIMITS.get("max_retry_after_seconds", 90)))
 LAST_REQUEST_STARTED = None
 
+# Keep these metadata values aligned with .github/workflows/flight-monitor.yml.
+# GitHub Actions cron is the execution source of truth; tests detect drift.
+MONITOR_SCHEDULE = {
+    "frequency": "weekly",
+    "days": ["Tuesday", "Friday"],
+    "time": "18:00",
+    "timezone": "Asia/Kuala_Lumpur",
+    "cron_utc": "0 10 * * 2,5",
+}
+RUNS_PER_WEEK = 2
+
+
+def calculate_search_metrics(active_route_count, pairs_per_route, runs_per_week=RUNS_PER_WEEK):
+    """Estimate planned base date-pair searches; excludes HTTP retries."""
+    active_count = max(0, int(active_route_count))
+    pair_count = max(1, int(pairs_per_route))
+    weekly_runs = max(1, int(runs_per_week))
+    searches_per_run = active_count * pair_count
+    searches_per_week = searches_per_run * weekly_runs
+    return {
+        "runs_per_week": weekly_runs,
+        "searches_per_run": searches_per_run,
+        "searches_per_week": searches_per_week,
+        "searches_per_month_estimate": round(searches_per_week * 365.25 / 12 / 7),
+        "searches_per_day": round(searches_per_week / 7, 2),
+    }
+
 
 class SerpApiRateLimitError(RuntimeError):
     """Raised after a bounded 429 retry; callers should stop the current scan."""
@@ -515,32 +542,13 @@ def main():
             "search_pairs_per_destination_per_run": int(FLEX_CONFIG.get("search_pairs_per_destination_per_run", 2)),
         },
         "flexible_cursor": cursors,
-        "schedule": {
-            "frequency": "weekly",
-            "days": ["Tuesday", "Wednesday", "Friday", "Saturday"],
-            "time": "18:00",
-            "timezone": "Asia/Kuala_Lumpur",
-            "cron_utc": "0 10 * * 2,3,5,6",
-        },
-        "runs_per_week": 4,
-        "searches_per_run": (
-            len(active_destinations)
-            * max(1, int(FLEX_CONFIG.get("search_pairs_per_destination_per_run", 2)))
+        "schedule": dict(MONITOR_SCHEDULE),
+        **calculate_search_metrics(
+            len(active_destinations),
+            FLEX_CONFIG.get("search_pairs_per_destination_per_run", 1),
         ),
-        "searches_per_week": (
-            len(active_destinations)
-            * max(1, int(FLEX_CONFIG.get("search_pairs_per_destination_per_run", 2)))
-            * 4
-        ),
-        "searches_per_month_estimate": round(
-            len(active_destinations)
-            * max(1, int(FLEX_CONFIG.get("search_pairs_per_destination_per_run", 2)))
-            * 4 * 365.25 / 12 / 7
-        ),
-        "searches_per_day": round(
-            len(active_destinations)
-            * max(1, int(FLEX_CONFIG.get("search_pairs_per_destination_per_run", 2)))
-            * 4 / 7, 2
+        "search_volume_basis": (
+            "planned_base_search_pairs; excludes bounded HTTP 429 retries"
         ),
         "price_drop_alert_percent": PRICE_DROP_ALERT_PERCENT,
         "results": sorted(
