@@ -19,9 +19,9 @@ API_STATUSES = {
     "RECOVERY_CHECK",
 }
 PAIR_PATTERN = re.compile(
-    r"^(?P<destination>[A-Z]{3})\\|round_trip\\|"
-    r"(?P<departure>\\d{4}-\\d{2}-\\d{2})\\|"
-    r"(?P<return>\\d{4}-\\d{2}-\\d{2})$"
+    r"^(?P<destination>[A-Z]{3})\|round_trip\|"
+    r"(?P<departure>\d{4}-\d{2}-\d{2})\|"
+    r"(?P<return>\d{4}-\d{2}-\d{2})$"
 )
 
 
@@ -97,7 +97,7 @@ def validate_monitor_state(state):
     }:
         raise MonitorStateError("Checkpoint has missing or unexpected fields.")
     if not isinstance(checkpoint["cycle_id"], str) or not re.fullmatch(
-        r"\\d{4}-\\d{2}", checkpoint["cycle_id"]
+        r"\d{4}-\d{2}", checkpoint["cycle_id"]
     ):
         raise MonitorStateError("checkpoint.cycle_id must use YYYY-MM.")
     try:
