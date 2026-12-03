@@ -5,6 +5,7 @@ on:
     # GitHub Actions scheduled workflows use UTC.
     - cron: "0 10 * * 2,5"
 permissions:
+  actions: read
   contents: write
 concurrency:
   group: her-wanderlust-flight-monitor
@@ -15,6 +16,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+      - name: Verify previous workflow run safety
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW_FILE: flight-monitor.yml
+        run: python scripts/check_previous_run.py
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
