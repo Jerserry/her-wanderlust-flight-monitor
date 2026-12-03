@@ -40,7 +40,9 @@ def _validate_run_item(item):
     _positive_int(item.get("run_number"), "Workflow run number")
     if not isinstance(item.get("status"), str) or not item["status"]:
         raise GuardError("GitHub workflow history contains an invalid run status; blocking monitor.")
-    conclusion = item.get("conclusion")
+    if "conclusion" not in item:
+        raise GuardError("GitHub workflow history contains an invalid run conclusion; blocking monitor.")
+    conclusion = item["conclusion"]
     if conclusion is not None and not isinstance(conclusion, str):
         raise GuardError("GitHub workflow history contains an invalid run conclusion; blocking monitor.")
 
