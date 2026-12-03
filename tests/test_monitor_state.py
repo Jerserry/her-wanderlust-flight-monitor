@@ -103,6 +103,21 @@ class MonitorStateValidationTests(unittest.TestCase):
             self.assertTrue(saved["api"]["recovery_requires_manual_confirmation"])
             self.assertEqual(saved["updated_at"], "2026-12-03T18:00:00+08:00")
 
+    def test_atomic_replace_failure_keeps_original_state_and_fails_closed(self):
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "state.json"
+            original = json.loads(json.dumps(VALID_STATE))
+            original["api"]["status"] = "ACTIVE"
+            original["api"]["pause_reason"] = None
+            original["api"]["paused_at"] = None
+            path.write_text(json.dumps(original), encoding="utf-8")
+            with patch("monitor_state.os.replace", side_effect=OSError("disk error")):
+                with self.assertRaisesRegex(MonitorStateError, "Unable to persist"):
+                    persist_quota_pause(path, "2026-12-03T18:00:00+08:00")
+            self.assertEqual(load_monitor_state(path)["api"]["status"], "ACTIVE")
+
     def test_quota_pause_write_fails_closed_when_state_is_missing(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "missing.json"

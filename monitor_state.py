@@ -1,7 +1,7 @@
 """Validation and safe loading for the persistent flight-monitor state.
 
-This module is deliberately not wired into monitor.py in this commit.
-A missing or invalid state must fail closed when the preflight is integrated.
+This module validates and persists the authoritative monitor safety state.
+Missing or invalid state is always treated as unsafe.
 """
 import json
 import re
