@@ -17,7 +17,10 @@ class GuardError(RuntimeError):
     """Raised whenever the previous-run safety decision is not trustworthy."""
 
 
-def evaluate_runs(runs, current_run_id, current_run_number, current_run_attempt):
+def evaluate_runs(
+    runs, current_run_id, current_run_number, current_run_attempt,
+    event_name="schedule", recovery_approved=False,
+):
     """Allow only attempt 1 when the immediately preceding run completed successfully."""
     try:
         attempt = int(current_run_attempt)
@@ -52,6 +55,11 @@ def evaluate_runs(runs, current_run_id, current_run_number, current_run_attempt)
         raise GuardError("No previous workflow run is available to verify; blocking monitor.")
 
     latest_previous = max(previous, key=lambda item: item["run_number"])
+    if recovery_approved and event_name == "workflow_dispatch":
+        if latest_previous.get("status") != "completed" or not latest_previous.get("conclusion"):
+            raise GuardError("Manual recovery cannot override an incomplete previous run; blocking monitor.")
+        return True
+
     if latest_previous.get("status") != "completed" or latest_previous.get("conclusion") != "success":
         run_number = latest_previous.get("run_number", "unknown")
         status = latest_previous.get("status", "unknown")
@@ -101,6 +109,8 @@ def main():
         current_run_number = os.environ.get("GITHUB_RUN_NUMBER")
         current_run_attempt = os.environ.get("GITHUB_RUN_ATTEMPT")
         workflow_file = os.environ.get("WORKFLOW_FILE", "flight-monitor.yml")
+        event_name = os.environ.get("GITHUB_EVENT_NAME", "schedule")
+        recovery_approved = os.environ.get("RECOVERY_APPROVED", "false").lower() == "true"
 
         # Block reruns before making any API request.
         if current_run_attempt != "1":
@@ -108,7 +118,10 @@ def main():
                 "Workflow reruns are blocked by the safety gate; manual recovery review is required."
             )
         runs = fetch_workflow_runs(repository, workflow_file, token)
-        evaluate_runs(runs, current_run_id, current_run_number, current_run_attempt)
+        evaluate_runs(
+            runs, current_run_id, current_run_number, current_run_attempt,
+            event_name=event_name, recovery_approved=recovery_approved,
+        )
     except GuardError as error:
         print(f"WORKFLOW SAFETY GATE BLOCKED: {error}", file=sys.stderr)
         raise SystemExit(1) from error

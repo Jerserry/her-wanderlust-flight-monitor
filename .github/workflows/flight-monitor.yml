@@ -4,6 +4,13 @@ on:
     # Malaysia time (UTC+8): Tuesday and Friday at 18:00.
     # GitHub Actions scheduled workflows use UTC.
     - cron: "0 10 * * 2,5"
+  workflow_dispatch:
+    inputs:
+      recovery_approved:
+        description: "Explicitly approve a reviewed manual recovery run"
+        required: true
+        type: boolean
+        default: false
 permissions:
   actions: read
   contents: write
@@ -20,6 +27,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           WORKFLOW_FILE: flight-monitor.yml
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          RECOVERY_APPROVED: ${{ inputs.recovery_approved || false }}
         run: python scripts/check_previous_run.py
       - uses: actions/setup-python@v6
         with:

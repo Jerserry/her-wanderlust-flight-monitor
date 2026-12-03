@@ -53,6 +53,38 @@ class PreviousWorkflowGuardTests(unittest.TestCase):
         with self.assertRaisesRegex(GuardError, "reruns are blocked"):
             evaluate_runs(self.runs, 1000, 10, 2)
 
+    def test_manual_dispatch_requires_explicit_recovery_approval(self):
+        failed_runs = [
+            run(900, 9, "completed", "failure"),
+            run(1000, 10, "in_progress", None),
+        ]
+        with self.assertRaises(GuardError):
+            evaluate_runs(
+                failed_runs, 1000, 10, 1,
+                event_name="workflow_dispatch", recovery_approved=False,
+            )
+
+    def test_explicit_manual_recovery_can_override_completed_failure(self):
+        failed_runs = [
+            run(900, 9, "completed", "failure"),
+            run(1000, 10, "in_progress", None),
+        ]
+        self.assertTrue(evaluate_runs(
+            failed_runs, 1000, 10, 1,
+            event_name="workflow_dispatch", recovery_approved=True,
+        ))
+
+    def test_manual_recovery_cannot_override_incomplete_run(self):
+        incomplete_runs = [
+            run(900, 9, "in_progress", None),
+            run(1000, 10, "in_progress", None),
+        ]
+        with self.assertRaises(GuardError):
+            evaluate_runs(
+                incomplete_runs, 1000, 10, 1,
+                event_name="workflow_dispatch", recovery_approved=True,
+            )
+
     def test_missing_current_run_blocks(self):
         with self.assertRaisesRegex(GuardError, "Current run is missing"):
             evaluate_runs([run(900, 9, "completed", "success")], 1000, 10, 1)
