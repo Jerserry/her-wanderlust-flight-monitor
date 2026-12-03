@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from monitor_state import MonitorStateError, load_monitor_state, validate_monitor_state
+from monitor_state import MonitorStateError, load_monitor_state, persist_quota_pause, validate_monitor_state
 
 
 VALID_STATE = {
@@ -87,6 +87,27 @@ class MonitorStateValidationTests(unittest.TestCase):
             path = Path(directory) / "state.json"
             path.write_text(json.dumps(VALID_STATE), encoding="utf-8")
             self.assertEqual(load_monitor_state(path), VALID_STATE)
+
+
+    def test_persists_quota_pause_atomically_and_requires_manual_recovery(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "state.json"
+            state = json.loads(json.dumps(VALID_STATE))
+            state["api"]["status"] = "ACTIVE"
+            state["api"]["pause_reason"] = None
+            state["api"]["paused_at"] = None
+            path.write_text(json.dumps(state), encoding="utf-8")
+            saved = persist_quota_pause(path, "2026-12-03T18:00:00+08:00")
+            self.assertEqual(saved["api"]["status"], "PAUSED_QUOTA")
+            self.assertEqual(saved["api"]["pause_reason"], "http_429_rate_limit")
+            self.assertTrue(saved["api"]["recovery_requires_manual_confirmation"])
+            self.assertEqual(saved["updated_at"], "2026-12-03T18:00:00+08:00")
+
+    def test_quota_pause_write_fails_closed_when_state_is_missing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "missing.json"
+            with self.assertRaisesRegex(MonitorStateError, "missing"):
+                persist_quota_pause(path, "2026-12-03T18:00:00+08:00")
 
 
 if __name__ == "__main__":

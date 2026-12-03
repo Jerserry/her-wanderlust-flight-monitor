@@ -7,7 +7,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from monitor_state import MonitorStateError, STATE_PATH, load_monitor_state
+from monitor_state import (MonitorStateError, STATE_PATH, load_monitor_state, persist_quota_pause)
 
 import requests
 
@@ -462,6 +462,14 @@ def main():
                         f"{item['airline']}: RM{item['price']:.2f}"
                     )
             except SerpApiRateLimitError as error:
+                try:
+                    persist_quota_pause(paused_at=datetime.now(TIMEZONE).isoformat())
+                except MonitorStateError as persist_error:
+                    print("CRITICAL: SerpApi quota pause could not be persisted; stopping immediately.")
+                    raise SystemExit(
+                        "Cannot safely persist PAUSED_QUOTA; monitor stopped without further requests."
+                    ) from persist_error
+                print("PERSISTED: SerpApi status changed to PAUSED_QUOTA; manual recovery is required.")
                 wait_label = (
                     f"建议等待 {error.retry_after_seconds} 秒后再检查"
                     if error.retry_after_seconds else "请检查 SerpApi 账户额度与限流状态"

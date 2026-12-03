@@ -5,6 +5,8 @@ A missing or invalid state must fail closed when the preflight is integrated.
 """
 import json
 import re
+import os
+import tempfile
 from datetime import date, datetime
 from pathlib import Path
 
@@ -135,3 +137,52 @@ def load_monitor_state(path=STATE_PATH):
     except (OSError, UnicodeError, json.JSONDecodeError) as error:
         raise MonitorStateError("Persistent monitor state is unreadable or invalid JSON.") from error
     return validate_monitor_state(state)
+
+
+
+def persist_quota_pause(path=STATE_PATH, paused_at=None):
+    """Atomically persist a manual-recovery-required quota pause."""
+    path = Path(path)
+    try:
+        state = load_monitor_state(path)
+        timestamp = paused_at or datetime.now().astimezone().isoformat()
+        _aware_datetime(timestamp, "api.paused_at")
+        updated = json.loads(json.dumps(state))
+        updated["api"].update({
+            "status": "PAUSED_QUOTA",
+            "pause_reason": "http_429_rate_limit",
+            "paused_at": timestamp,
+            "recovery_requires_manual_confirmation": True,
+        })
+        updated["updated_at"] = timestamp
+        validate_monitor_state(updated)
+
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temporary_path = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                mode="w",
+                encoding="utf-8",
+                dir=path.parent,
+                prefix=f".{path.name}.",
+                suffix=".tmp",
+                delete=False,
+            ) as temporary:
+                temporary_path = Path(temporary.name)
+                temporary.write(json.dumps(updated, ensure_ascii=False, indent=2) + "\\n")
+                temporary.flush()
+                os.fsync(temporary.fileno())
+            os.replace(temporary_path, path)
+            temporary_path = None
+        finally:
+            if temporary_path is not None:
+                try:
+                    temporary_path.unlink()
+                except FileNotFoundError:
+                    pass
+
+        return load_monitor_state(path)
+    except MonitorStateError:
+        raise
+    except (OSError, TypeError, ValueError) as error:
+        raise MonitorStateError("Unable to persist SerpApi quota pause safely.") from error
