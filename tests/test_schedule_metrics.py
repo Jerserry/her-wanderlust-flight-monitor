@@ -62,7 +62,7 @@ class ScheduleSearchMetricsTests(unittest.TestCase):
         workflow = (
             root / ".github" / "workflows" / "flight-monitor.yml"
         ).read_text(encoding="utf-8")
-        cron_values = re.findall(r'cron:\\s*["\\']([^"\\']+)["\\']', workflow)
+        cron_values = re.findall("cron:\\s*['\\\"]([^'\\\"]+)['\\\"]", workflow)
 
         self.assertEqual(cron_values, [monitor.MONITOR_SCHEDULE["cron_utc"]])
         self.assertEqual(
