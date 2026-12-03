@@ -11,6 +11,7 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 API_ROOT = "https://api.github.com"
+RECOVERABLE_FAILURE_CONCLUSIONS = {"action_required", "cancelled", "failure", "timed_out"}
 
 
 class GuardError(RuntimeError):
@@ -81,12 +82,21 @@ def evaluate_runs(
         raise GuardError("No previous workflow run is available to verify; blocking monitor.")
 
     latest_previous = max(previous, key=lambda item: item["run_number"])
-    if recovery_approved and event_name == "workflow_dispatch":
-        if latest_previous["status"] != "completed" or not latest_previous["conclusion"]:
-            raise GuardError("Manual recovery cannot override an incomplete previous run; blocking monitor.")
+    if latest_previous["status"] != "completed":
+        raise GuardError("Manual recovery cannot override an incomplete previous run; blocking monitor.")
+
+    previous_conclusion = latest_previous["conclusion"]
+    if previous_conclusion == "success":
         return True
 
-    if latest_previous["status"] != "completed" or latest_previous["conclusion"] != "success":
+    if (
+        recovery_approved is True
+        and event_name == "workflow_dispatch"
+        and previous_conclusion in RECOVERABLE_FAILURE_CONCLUSIONS
+    ):
+        return True
+
+    if previous_conclusion != "success":
         run_number = latest_previous["run_number"]
         status = latest_previous["status"]
         conclusion = latest_previous["conclusion"] or "unknown"

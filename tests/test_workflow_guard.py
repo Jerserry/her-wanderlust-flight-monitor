@@ -74,6 +74,32 @@ class PreviousWorkflowGuardTests(unittest.TestCase):
             event_name="workflow_dispatch", recovery_approved=True,
         ))
 
+    def test_manual_recovery_success_is_already_allowed_without_bypass(self):
+        successful_runs = [run(900, 9, "completed", "success"), run(1000, 10, "in_progress", None)]
+        self.assertTrue(evaluate_runs(successful_runs, 1000, 10, 1,
+            event_name="workflow_dispatch", recovery_approved=True))
+
+    def test_manual_recovery_only_allows_explicit_failure_conclusions(self):
+        for conclusion in ("failure", "cancelled", "timed_out", "action_required"):
+            with self.subTest(conclusion=conclusion):
+                runs = [run(900, 9, "completed", conclusion), run(1000, 10, "in_progress", None)]
+                self.assertTrue(evaluate_runs(runs, 1000, 10, 1,
+                    event_name="workflow_dispatch", recovery_approved=True))
+
+    def test_manual_recovery_rejects_unknown_and_non_failure_conclusions(self):
+        for conclusion in ("neutral", "skipped", "stale", "startup_failure", ""):
+            with self.subTest(conclusion=conclusion):
+                runs = [run(900, 9, "completed", conclusion), run(1000, 10, "in_progress", None)]
+                with self.assertRaises(GuardError):
+                    evaluate_runs(runs, 1000, 10, 1,
+                        event_name="workflow_dispatch", recovery_approved=True)
+
+    def test_manual_recovery_rejects_missing_conclusion(self):
+        runs = [run(900, 9, "completed", None), run(1000, 10, "in_progress", None)]
+        with self.assertRaises(GuardError):
+            evaluate_runs(runs, 1000, 10, 1,
+                event_name="workflow_dispatch", recovery_approved=True)
+
     def test_manual_recovery_cannot_override_incomplete_run(self):
         incomplete_runs = [
             run(900, 9, "in_progress", None),

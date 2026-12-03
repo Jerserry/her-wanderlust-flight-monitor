@@ -59,6 +59,45 @@ class SerpApiResilienceTests(unittest.TestCase):
         self.assertEqual(get.call_count, 2)
         sleep.assert_called_once_with(0)
 
+    @patch("monitor.load_monitor_state")
+    def test_preflight_blocks_active_state_requiring_manual_confirmation(self, load_state):
+        load_state.return_value = {"api": {"status": "ACTIVE", "recovery_requires_manual_confirmation": True}}
+        with self.assertRaisesRegex(SystemExit, "manual recovery confirmation"):
+            monitor.preflight_serpapi()
+
+    @patch("monitor.load_monitor_state")
+    def test_preflight_allows_active_state_after_explicit_confirmation(self, load_state):
+        state = {"api": {"status": "ACTIVE", "recovery_requires_manual_confirmation": False}}
+        load_state.return_value = state
+        self.assertIs(monitor.preflight_serpapi(), state)
+
+    @patch("monitor.load_monitor_state")
+    def test_preflight_blocks_missing_manual_confirmation_flag(self, load_state):
+        load_state.return_value = {"api": {"status": "ACTIVE"}}
+        with self.assertRaisesRegex(SystemExit, "manual recovery confirmation"):
+            monitor.preflight_serpapi()
+
+    @patch("monitor.load_monitor_state")
+    def test_preflight_blocks_non_boolean_manual_confirmation(self, load_state):
+        load_state.return_value = {"api": {"status": "ACTIVE", "recovery_requires_manual_confirmation": 0}}
+        with self.assertRaisesRegex(SystemExit, "manual recovery confirmation"):
+            monitor.preflight_serpapi()
+
+    @patch("monitor.load_monitor_state")
+    def test_preflight_blocks_quota_pause_even_when_confirmation_is_false(self, load_state):
+        load_state.return_value = {"api": {"status": "PAUSED_QUOTA", "recovery_requires_manual_confirmation": False}}
+        with self.assertRaisesRegex(SystemExit, "PAUSED_QUOTA"):
+            monitor.preflight_serpapi()
+
+    def test_schedule_estimates_use_two_runs_per_week(self):
+        self.assertEqual(monitor.RUNS_PER_WEEK, 2)
+        self.assertEqual(monitor.search_schedule_estimates(44, 2), {
+            "searches_per_run": 88,
+            "searches_per_week": 176,
+            "searches_per_month_estimate": 765,
+            "searches_per_day": 25.14,
+        })
+
     def test_safe_error_hides_request_url_and_credentials(self):
         error = requests.HTTPError(
             "429 Client Error for url: https://serpapi.com/search.json?api_key=secret-token"
