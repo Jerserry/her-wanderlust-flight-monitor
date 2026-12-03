@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "provider": "serpapi",
+  "api": {
+    "status": "PAUSED_QUOTA",
+    "pause_reason": "monthly_quota_exhausted",
+    "paused_at": "2026-12-02T15:20:16+08:00",
+    "quota_period": "unknown",
+    "reported_limit": 250,
+    "reported_usage": 252,
+    "recovery_requires_manual_confirmation": true
+  },
+  "checkpoint": {
+    "cycle_id": "2026-12",
+    "completed_pairs": [],
+    "failed_pairs": [],
+    "last_completed_at": null
+  },
+  "updated_at": "2026-12-03T14:00:00+08:00"
+}
