@@ -375,3 +375,14 @@ body{background:var(--bg);color:var(--ink)}
 .route-monitoring-status.active{background:#e8f6ed;color:#38845a;border:1px solid #ccebd7}
 .route-monitoring-status.standby{background:#f7edf5;color:#9b7793;border:1px solid #ecd9e9}
 @media(max-width:700px){.monitoring-pool-title{align-items:flex-start;flex-direction:column}.monitoring-pool-section .destination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Monitor health states — keep quota pauses explicit without hiding saved fares */
+.status-dot.quota-paused{background:#d49a62}
+.status-dot.error{background:#d77d98}
+.status-dot.partial{background:#d9ad72}
+.status-dot.success{background:#72bd94}
+.status-dot.waiting{background:#b9aab4}
+.notice.quota-paused{background:#fff7ed;border-color:#f0d7bd;color:#85684f}
+.notice.quota-paused b{color:#8d5f37}
+.notice.quota-paused p{margin:6px 0 7px}
+.notice.quota-paused small{display:block;color:#9a806c;font-size:10px}
