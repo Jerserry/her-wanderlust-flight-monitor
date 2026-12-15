@@ -105,6 +105,16 @@ def main():
                 "matching_fares": selected,
             })
             print(f'{route["destination"]}: {len(selected)} target-airline fare(s).')
+        except monitor.SerpApiRateLimitError as error:
+            # A 429 pauses this test immediately; never spend the remaining request budget.
+            output["results"].append({
+                "destination": route["destination"],
+                "city": route["name"],
+                "status": "rate_limited_stop",
+                "error_type": type(error).__name__,
+            })
+            print("SerpApi rate limit encountered; stopping D11 immediately.")
+            break
         except Exception as error:
             # Do not print request URLs, query strings, or credentials.
             output["results"].append({
