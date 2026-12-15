@@ -6,8 +6,6 @@ Google Flights/SerpApi adapter does not enforce a carrier filter in the request.
 """
 import json
 import os
-import re
-import sys
 from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
