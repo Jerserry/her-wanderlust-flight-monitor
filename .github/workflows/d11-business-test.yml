@@ -1,0 +1,53 @@
+name: D11 Business Flight Test (Max 4 Requests)
+
+on:
+  workflow_dispatch:
+    inputs:
+      approve_d11:
+        description: "I explicitly approve up to four real SerpApi requests for this D11 test"
+        required: true
+        type: boolean
+        default: false
+      departure_date:
+        description: "Outbound date (YYYY-MM-DD)"
+        required: true
+        type: string
+      return_date:
+        description: "Return date (YYYY-MM-DD)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: d11-business-flight-test
+  cancel-in-progress: false
+
+jobs:
+  d11-business-test:
+    if: inputs.approve_d11 == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run isolated D11 test (hard cap: four requests)
+        env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+          D11_APPROVED: ${{ inputs.approve_d11 }}
+          D11_DEPARTURE_DATE: ${{ inputs.departure_date }}
+          D11_RETURN_DATE: ${{ inputs.return_date }}
+        run: python scripts/d11_business_test.py
+      - name: Upload private test result artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: d11-business-test-results
+          path: d11-results/*.json
+          if-no-files-found: ignore
+          retention-days: 14
