@@ -36,7 +36,7 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Run isolated D11 test (hard cap: four requests)
+      - name: "Run isolated D11 test (hard cap: four requests)"
         env:
           SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
           D11_APPROVED: ${{ inputs.approve_d11 }}
