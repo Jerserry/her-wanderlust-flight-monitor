@@ -25,7 +25,37 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  validate-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Validate Python syntax (no API calls)
+        run: python -m py_compile monitor.py scripts/d11_business_test.py
+      - name: Validate requested date inputs (no API calls)
+        env:
+          D11_DEPARTURE_DATE: ${{ inputs.departure_date }}
+          D11_RETURN_DATE: ${{ inputs.return_date }}
+        run: |
+          python - <<'PY'
+          import os
+          from datetime import date, datetime
+          from zoneinfo import ZoneInfo
+
+          departure = date.fromisoformat(os.environ["D11_DEPARTURE_DATE"])
+          returning = date.fromisoformat(os.environ["D11_RETURN_DATE"])
+          today = datetime.now(ZoneInfo("Asia/Kuala_Lumpur")).date()
+          if departure <= today or returning <= departure:
+              raise SystemExit("Invalid D11 date range.")
+          print(f"Dates valid: {departure} to {returning}")
+          print("Validation only: no SerpApi credentials loaded and no searches sent.")
+          PY
+
   d11-business-test:
+    needs: validate-only
     if: inputs.approve_d11 == true
     runs-on: ubuntu-latest
     timeout-minutes: 10
