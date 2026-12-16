@@ -2,13 +2,13 @@
   "schema_version": 1,
   "provider": "serpapi",
   "api": {
-    "status": "PAUSED_QUOTA",
-    "pause_reason": "monthly_quota_exhausted",
-    "paused_at": "2026-12-02T15:20:16+08:00",
-    "quota_period": "unknown",
+    "status": "ACTIVE",
+    "pause_reason": null,
+    "paused_at": null,
+    "quota_period": "2026-12",
     "reported_limit": 250,
-    "reported_usage": 252,
-    "recovery_requires_manual_confirmation": true
+    "reported_usage": 0,
+    "recovery_requires_manual_confirmation": false
   },
   "checkpoint": {
     "cycle_id": "2026-12",
@@ -16,5 +16,5 @@
     "failed_pairs": [],
     "last_completed_at": null
   },
-  "updated_at": "2026-12-03T14:00:00+08:00"
+  "updated_at": "2026-12-16T08:44:00+08:00"
 }
